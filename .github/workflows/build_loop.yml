@@ -1,3 +1,4 @@
+
 name: 4. Build Loop
 
 run-name: Build Loop Ad-Hoc (${{ github.ref_name }})
@@ -5,14 +6,17 @@ run-name: Build Loop Ad-Hoc (${{ github.ref_name }})
 on:
   workflow_dispatch:
 
+env:
+  FASTLANE_SKIP_UPDATE_CHECK: true
+
 jobs:
   build:
     name: Build Loop Ad-Hoc
-    runs-on: macos-26
+    runs-on: xcode-27
 
     steps:
       - name: Select Xcode version
-        run: sudo xcode-select --switch /Applications/Xcode_26.4.app/Contents/Developer
+        run: sudo xcode-select --switch /Applications/Xcode_27.1.app/Contents/Developer
 
       - name: Checkout Repo
         uses: actions/checkout@v5
